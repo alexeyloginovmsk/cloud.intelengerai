@@ -12,6 +12,8 @@
 </head>
 <body class="workspace workspace-v2">
 {% set destination = 'dashboard' if preview else 'workspace' %}
+{% set settings_open = section == 'settings' %}
+{% if settings_open %}{% set section = 'home' %}{% endif %}
 {% set icons = {'home':'home','studio':'auto_awesome','projects':'folder_open','library':'collections','brands':'palette','editor':'design_services','calendar':'calendar_month','team':'groups','settings':'settings'} %}
 {% macro icon(name) %}<span class="material-symbols-rounded" aria-hidden="true">{{ name }}</span>{% endmacro %}
 {% macro nav_item(key) %}<a class="nav-item {{ 'active' if key == section else '' }}" href="{{ url_for(destination, section=key) }}" title="{{ sections[key][0] }}" {% if key == section %}aria-current="page"{% endif %}>{{ icon(icons[key]) }}<span class="nav-label">{{ sections[key][0] }}</span></a>{% endmacro %}
@@ -53,11 +55,13 @@
 </div></div>
 {% elif section in ('projects','brands','calendar','editor','library') %}
 {% include 'items.html' %}
-{% elif section == 'settings' %}
-{% include 'settings.html' %}
 {% else %}
 <div class="page section-page"><h1>{{ sections[section][0] }}</h1><p class="muted">{{ sections[section][1] }}</p><div class="section-title"><h2>Обзор</h2><span class="tag">В разработке</span></div><div class="empty-state large-empty"><span class="empty-icon">{{ icon(icons[section]) }}</span><div><h3>{{ sections[section][0] }}</h3><p>Интерфейс раздела подготовлен. Серверные операции пока не подключены.</p></div><a class="outline compact" href="{{ url_for(destination, section='home') }}">На главную</a></div></div>
 {% endif %}
 </main>
+<dialog id="settings-dialog" class="settings-dialog" aria-label="Настройки" data-initial="{{ 'true' if settings_open else 'false' }}">
+<header class="settings-modal-header"><strong>{{ icon('settings') }} Настройки</strong><button type="button" class="icon-button" id="settings-close" aria-label="Закрыть настройки">{{ icon('close') }}</button></header>
+<div id="settings-modal-content">{% if settings_open %}{% include 'settings.html' %}{% endif %}</div>
+</dialog>
 <dialog id="command-dialog" class="command-dialog"><div class="command-head">{{ icon('search') }}<input id="command-query" type="search" placeholder="Найти раздел…" aria-label="Поиск по разделам"><button class="icon-button" type="button" id="command-close" aria-label="Закрыть">{{ icon('close') }}</button></div><div id="command-results" class="command-results">{% for key, info in sections.items() %}<a data-command href="{{ url_for(destination, section=key) }}">{{ icon(icons[key]) }}<span>{{ info[0] }}</span>{{ icon('arrow_forward') }}</a>{% endfor %}<p id="command-empty" hidden>Ничего не найдено</p></div><footer>↑ ↓ выбор · Enter открыть · Esc закрыть</footer></dialog>
 </body></html>

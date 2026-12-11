@@ -3,14 +3,14 @@
 {% if tab not in tabs|map(attribute=0)|list %}{% set tab = 'profile' %}{% endif %}
 <div class="settings-shell">
 <nav class="settings-nav" aria-label="Категории настроек">
-<h2>Настройки</h2>
+
 <p class="settings-group">Личные</p>
 {% for key, symbol, label in tabs %}
 {% if key == 'organization' %}<p class="settings-group">Рабочее пространство</p>{% endif %}
 <a href="{{ url_for(destination, section='settings', tab=key) }}" class="settings-link {{ 'chosen' if key == tab else '' }}" {% if key == tab %}aria-current="page"{% endif %}>{{ icon(symbol) }}<span>{{ label }}</span></a>
 {% endfor %}
 </nav>
-<div class="settings-body">
+<div class="settings-body" tabindex="-1">
 {% for key, symbol, label in tabs %}{% if key == tab %}<h1>{{ label }}</h1>{% endif %}{% endfor %}
 {% if tab == 'profile' %}
 <p class="muted">Управляйте своей учётной записью Intelenger AI.</p>

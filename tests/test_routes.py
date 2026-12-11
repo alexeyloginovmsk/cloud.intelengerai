@@ -26,6 +26,16 @@ class RoutesTest(unittest.TestCase):
         for marker in ("studio-prompt", "studio-format", "inspector", "Результаты"):
             self.assertIn(marker, page)
 
+    def test_settings_modal(self):
+        page = self.client.get("/preview/settings?tab=integrations").get_data(as_text=True)
+        self.assertIn('id="settings-dialog"', page)
+        self.assertIn('data-initial="true"', page)
+        self.assertIn("Собственный API", page)
+        self.assertIn("Что создадим сегодня?", page)
+        home = self.client.get("/preview").get_data(as_text=True)
+        self.assertIn('data-initial="false"', home)
+        self.assertNotIn('name="api_key"', home)
+
     def test_unknown_section(self):
         self.assertEqual(self.client.get("/preview/unknown").status_code, 404)
 

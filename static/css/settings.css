@@ -38,3 +38,27 @@
 @media(max-width:850px){.settings-shell{grid-template-columns:1fr}.settings-nav{display:flex;overflow:auto;gap:4px;border-right:0;border-bottom:1px solid var(--line);padding:10px}.settings-nav h2,.settings-group{display:none}.settings-link{white-space:nowrap}.settings-body{padding:24px 16px}.setting-row{flex-wrap:wrap}.setting-value{max-width:100%;text-align:left}}
 
 .provider-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.provider-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;margin:0;transition:border-color var(--motion-standard),background var(--motion-standard)}.provider-card:has(input:checked){border-color:#879873;background:var(--selected)}.provider-card span{min-width:0}.provider-card small{display:block;font-weight:400;margin-top:5px}.provider-card input{width:auto;margin:0 0 0 auto;accent-color:#52643d}.provider-fields{border:1px solid var(--line);border-radius:10px;padding:16px;margin:20px 0;max-width:560px}.provider-fields select{display:block;width:100%;margin-top:8px}.provider-success{color:var(--ink);background:var(--selected);padding:12px;border-radius:8px}.item-card{border:1px solid var(--line);border-radius:9px;padding:16px;margin:12px 0}.item-card summary{cursor:pointer;display:flex;align-items:center;gap:8px}.item-card textarea{display:block;width:100%;resize:vertical;margin-top:8px}.item-card form{margin-top:14px}.item-body{white-space:pre-wrap;overflow-wrap:anywhere}.studio-controls form{margin:0}@media(max-width:700px){.provider-options{grid-template-columns:1fr}}
+
+/* Settings are a native modal, separate from the workspace layout. */
+.settings-dialog{width:min(1040px,calc(100vw - 48px));height:min(740px,calc(100dvh - 64px));max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #0003;overflow:hidden}
+.settings-dialog[open]{display:flex;flex-direction:column;animation:settings-in 260ms var(--ease-enter) both}
+.settings-dialog::backdrop{background:#171a1655;animation:settings-backdrop 220ms ease both}
+.settings-dialog.is-closing{animation:settings-out 160ms ease both}
+.settings-dialog.is-closing::backdrop{animation:settings-backdrop-out 160ms ease both}
+.settings-modal-header{height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--line)}
+.settings-modal-header strong{display:flex;align-items:center;gap:9px;font-size:15px}
+#settings-modal-content{flex:1;min-height:0;overflow:hidden}
+#settings-modal-content[aria-busy="true"]{opacity:.55;pointer-events:none}
+.settings-dialog .settings-shell{height:100%;min-height:0;grid-template-columns:220px minmax(0,1fr);animation:none}
+.settings-dialog .settings-nav{background:var(--shell-bg);overflow:auto;padding:16px 12px}
+.settings-dialog .settings-body{overflow:auto;max-width:none;padding:28px 36px;outline:none}
+.settings-dialog .settings-body h1{font-size:26px;margin:0 0 8px}
+.settings-load-error{padding:24px}.settings-load-error+a{margin:0 24px;text-decoration:underline}
+.workspace-v2[data-theme="dark"] .settings-dialog{background:#292c27;color:var(--ink)}
+@keyframes settings-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes settings-out{to{opacity:0;transform:translateY(8px) scale(.99)}}
+@keyframes settings-backdrop{from{opacity:0}to{opacity:1}}
+@keyframes settings-backdrop-out{to{opacity:0}}
+@media(max-width:700px){.settings-dialog{width:calc(100vw - 16px);height:calc(100dvh - 20px);border-radius:12px}.settings-dialog .settings-shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.settings-dialog .settings-nav{padding:8px;display:flex;overflow:auto}.settings-dialog .settings-body{padding:18px}}
+@media(prefers-reduced-motion:reduce){.settings-dialog,.settings-dialog::backdrop{animation:none!important}}
+.workspace-v2[data-reduce-motion="true"] .settings-dialog::backdrop{animation:none!important}

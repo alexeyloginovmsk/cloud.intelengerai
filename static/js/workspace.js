@@ -37,6 +37,7 @@
   query.addEventListener("input", filter);
   document.addEventListener("keydown", event => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      if (document.getElementById("settings-dialog")?.open) return;
       event.preventDefault();
       if (dialog.open) dialog.close(); else open();
     }
