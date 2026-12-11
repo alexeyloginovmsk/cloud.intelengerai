@@ -32,3 +32,10 @@ else:
 SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "0") == "1"
 MAX_CONTENT_LENGTH = 1024 * 1024
 ACCOUNT_ENABLED = bool(SECRET_KEY and (database_url or os.getenv("POSTGRES_PASSWORD")))
+
+# Operator-approved OpenAI-compatible HTTPS base URLs, not user-supplied network targets.
+AI_MANAGED_URL = os.getenv("AI_MANAGED_URL", "")
+AI_MANAGED_KEY = os.getenv("AI_MANAGED_KEY", "")
+AI_MANAGED_MODEL = os.getenv("AI_MANAGED_MODEL", "")
+AI_CUSTOM_PROVIDERS = os.getenv("AI_CUSTOM_PROVIDERS", '{"OpenAI":"https://api.openai.com/v1"}')
+AI_ENCRYPTION_KEY = os.getenv("AI_ENCRYPTION_KEY", "")

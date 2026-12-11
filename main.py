@@ -5,6 +5,8 @@ from models import User
 from endpoints.account import register_account_routes
 from endpoints.dashboard import register_dashboard_routes
 from endpoints.settings import register_settings_routes
+from endpoints.providers import register_provider_routes
+from endpoints.items import register_item_routes
 
 
 def create_app(test_config=None):
@@ -19,6 +21,8 @@ def create_app(test_config=None):
     register_account_routes(app)
     register_dashboard_routes(app)
     register_settings_routes(app)
+    register_provider_routes(app)
+    register_item_routes(app)
     return app
 
 
