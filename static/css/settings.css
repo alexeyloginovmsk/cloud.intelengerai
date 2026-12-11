@@ -62,3 +62,14 @@
 @media(max-width:700px){.settings-dialog{width:calc(100vw - 16px);height:calc(100dvh - 20px);border-radius:12px}.settings-dialog .settings-shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.settings-dialog .settings-nav{padding:8px;display:flex;overflow:auto}.settings-dialog .settings-body{padding:18px}}
 @media(prefers-reduced-motion:reduce){.settings-dialog,.settings-dialog::backdrop{animation:none!important}}
 .workspace-v2[data-reduce-motion="true"] .settings-dialog::backdrop{animation:none!important}
+
+/* Full-screen account settings: native modal, not browser fullscreen. */
+.settings-dialog{position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:100%;max-height:100dvh;border:0;border-radius:0;box-shadow:none}
+.settings-modal-header{height:60px;padding:10px 24px;padding-top:max(10px,env(safe-area-inset-top));}
+.settings-dialog .settings-shell{grid-template-columns:244px minmax(0,1fr)}
+.settings-dialog .settings-nav{padding:24px 16px}
+.settings-dialog .settings-body{padding:40px clamp(24px,6vw,96px);max-width:1120px;width:100%;justify-self:center;overscroll-behavior:contain}
+body:has(.settings-dialog[open]){overflow:hidden}
+@keyframes settings-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes settings-out{to{opacity:0;transform:translateY(8px)}}
+@media(max-width:700px){.settings-dialog{width:100%;height:100dvh;border-radius:0}.settings-modal-header{padding-inline:16px}.settings-dialog .settings-shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.settings-dialog .settings-nav{padding:8px}.settings-dialog .settings-body{padding:20px 16px max(20px,env(safe-area-inset-bottom))}}
