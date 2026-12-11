@@ -13,7 +13,39 @@
   apply();
   media.addEventListener("change", apply);
   shell.dataset.reduceMotion = String(read("intelenger.motion", "false") === "true");
+  function bindProvider() {
+    const modal = document.getElementById("provider-dialog");
+    if (!modal) return;
+    const opener = document.querySelector("[data-provider-open]");
+    const segments = modal.querySelector(".provider-segments");
+    const radios = Array.from(segments.querySelectorAll("input[type=radio]"));
+    const panels = Array.from(modal.querySelectorAll("[data-provider-panel]"));
+    const initial = segments.dataset.mode;
+    const form = modal.querySelector("form");
+    const sync = () => {
+      const mode = radios.find(radio => radio.checked)?.value || initial;
+      segments.dataset.mode = mode;
+      panels.forEach(panel => {
+        panel.hidden = panel.dataset.providerPanel !== mode;
+        if (panel.tagName === "FIELDSET") panel.disabled = panel.hidden || !form;
+      });
+    };
+    radios.forEach(radio => radio.addEventListener("change", sync));
+    opener.addEventListener("click", () => { sync(); modal.showModal(); });
+    modal.querySelectorAll("[data-provider-close]").forEach(button => button.addEventListener("click", () => modal.close()));
+    modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
+    modal.addEventListener("close", () => {
+      form?.reset();
+      radios.forEach(radio => { radio.checked = radio.value === initial; });
+      const key = modal.querySelector('input[name="api_key"]');
+      if (key) key.value = "";
+      sync();
+      opener.focus();
+    });
+    sync();
+  }
   function bindPreferences() {
+  bindProvider();
   const feedback = document.getElementById("preferences-feedback");
   const report = ok => { if (feedback) feedback.textContent = ok ? "Сохранено в этом браузере" : "Применено, но браузер не разрешил сохранение"; };
   const themeChoice = document.getElementById("theme-choice");
