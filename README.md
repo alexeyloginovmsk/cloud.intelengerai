@@ -11,4 +11,4 @@ Local development: Docker Desktop runs PostgreSQL; Flask runs in a local virtual
 
 PostgreSQL is bound only to 127.0.0.1:5434. Without DATABASE_URL or POSTGRES_PASSWORD the app uses an ephemeral SQLite database for preview. Model tests use isolated SQLite. Do not deploy the preview as an authenticated service.
 
-API routes remain in endpoints/. No Blueprints. Account login, registration, QR, AI generation, storage and publishing are not connected yet.
+API routes remain in endpoints/. No Blueprints. Local registration, password login and POST logout are available when SECRET_KEY and PostgreSQL settings are configured and migrations applied. /workspace requires login; /preview contains only demo content. Set SESSION_COOKIE_SECURE=1 when serving HTTPS. Before public deployment, add rate limiting, email verification, password recovery, production WSGI and security review. QR, AI generation, storage and publishing are not connected yet.

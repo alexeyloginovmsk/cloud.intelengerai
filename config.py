@@ -28,3 +28,7 @@ elif os.getenv("POSTGRES_PASSWORD"):
 else:
     # Only for the existing public UI preview; no persistent accounts.
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+
+SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "0") == "1"
+MAX_CONTENT_LENGTH = 1024 * 1024
+ACCOUNT_ENABLED = bool(SECRET_KEY and (database_url or os.getenv("POSTGRES_PASSWORD")))

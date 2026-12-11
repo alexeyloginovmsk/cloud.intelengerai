@@ -1,10 +1,10 @@
 import unittest
-from main import app
+from main import create_app
 from endpoints.dashboard import SECTIONS
 
 class RoutesTest(unittest.TestCase):
     def setUp(self):
-        self.client = app.test_client()
+        self.client = create_app({"TESTING": True, "SECRET_KEY": "test-key", "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:", "ACCOUNT_ENABLED": False}).test_client()
 
     def test_login(self):
         self.assertEqual(self.client.get("/").status_code, 200)
@@ -21,8 +21,8 @@ class RoutesTest(unittest.TestCase):
     def test_health(self):
         self.assertEqual(self.client.get("/api/health").get_json(), {"status": "ok"})
 
-    def test_no_fake_login(self):
-        self.assertEqual(self.client.post("/login").status_code, 405)
+    def test_login_requires_csrf(self):
+        self.assertEqual(self.client.post("/login").status_code, 400)
 
 if __name__ == "__main__":
     unittest.main()

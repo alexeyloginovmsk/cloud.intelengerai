@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Регистрация — Intelenger AI</title><link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=block"></head>
+<body class="auth">
+<section class="showcase">
+<header class="brand"><span class="mark">i.</span> intelenger<span class="muted"> AI</span></header>
+<div class="art"><div class="art-label">Рабочий холст <span>01 / 03</span></div><div class="art-grid"><div class="poster"><small>FORM / 01</small><strong>Make<br>it.</strong><div class="shape"></div></div><div class="poster second"><small>STUDIO</small><div class="rings"></div><strong>Good<br>things.</strong></div></div><div class="art-label">Пост · История · Баннер</div></div>
+<footer><h2>Больше времени на творчество.</h2><p>Рабочее пространство для дизайна и контента.</p></footer>
+</section>
+<main class="auth-main"><div class="auth-form"><span class="eyebrow">INTELENGER AI</span><h1>Создать аккаунт</h1><p class="muted">Начните работу в своей студии.</p>{% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}{% if account_enabled %}<form method="post" action="{{ url_for('register') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Электронная почта<input type="email" name="email" maxlength="254" autocomplete="email" required></label><label>Пароль<input type="password" name="password" minlength="12" maxlength="128" autocomplete="new-password" required></label><label>Повторите пароль<input type="password" name="confirm_password" minlength="12" maxlength="128" autocomplete="new-password" required></label><p class="notice">Не менее 12 символов.</p><button class="primary wide" type="submit">Создать аккаунт</button></form>{% else %}<p class="notice">Для регистрации настройте базу данных и SECRET_KEY.</p>{% endif %}<p class="account-link">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p></div><footer class="muted">Intelenger AI</footer></main>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script></body></html>

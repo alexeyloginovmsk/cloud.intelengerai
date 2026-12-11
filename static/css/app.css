@@ -31,3 +31,5 @@
 .page,.auth-form{animation:enter-surface var(--motion-enter) var(--ease-enter) both}
 .auth-form section:not([hidden]){animation:enter-surface var(--motion-standard) var(--ease-enter) both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.form-error{border:1px solid #e8c5c5;background:#fff3f3;color:#9e3030;padding:12px;border-radius:10px;font-size:13px;animation:enter-surface var(--motion-standard) var(--ease-enter) both}.account-link{font-size:14px;text-align:center}.account-link a{text-decoration:underline;text-underline-offset:3px}.account-footer{margin-top:auto;min-width:0}.account-email{display:block;overflow-wrap:anywhere;font-size:12px;color:#696c65;margin:10px}.logout-button{width:100%;border:0;background:transparent;text-align:left}.auth-form input:focus{border-color:#71844a} @media(prefers-reduced-motion:reduce){.form-error{animation:none}}

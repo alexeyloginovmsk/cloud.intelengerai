@@ -1,4 +1,5 @@
 from flask import render_template, abort, jsonify
+from flask_login import login_required
 
 SECTIONS = {
     "home": ("Главная", "Ваше творческое пространство"),
@@ -18,7 +19,15 @@ def register_dashboard_routes(app):
     def dashboard(section="home"):
         if section not in SECTIONS:
             abort(404)
-        return render_template("dashboard.html", section=section, sections=SECTIONS)
+        return render_template("dashboard.html", section=section, sections=SECTIONS, preview=True)
+
+    @app.get("/workspace")
+    @app.get("/workspace/<section>")
+    @login_required
+    def workspace(section="home"):
+        if section not in SECTIONS:
+            abort(404)
+        return render_template("dashboard.html", section=section, sections=SECTIONS, preview=False)
 
     @app.get("/api/health")
     def health():
