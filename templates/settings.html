@@ -1,0 +1,46 @@
+{% set tabs = [('profile','person','Аккаунт'),('preferences','tune','Предпочтения'),('security','shield','Безопасность'),('notifications','notifications','Уведомления'),('organization','groups','Организация'),('billing','payments','Тариф и ресурсы'),('integrations','extension','Интеграции')] %}
+{% set tab = request.args.get('tab', 'profile') %}
+{% if tab not in tabs|map(attribute=0)|list %}{% set tab = 'profile' %}{% endif %}
+<div class="settings-shell">
+<nav class="settings-nav" aria-label="Категории настроек">
+<h2>Настройки</h2>
+<p class="settings-group">Личные</p>
+{% for key, symbol, label in tabs %}
+{% if key == 'organization' %}<p class="settings-group">Рабочее пространство</p>{% endif %}
+<a href="{{ url_for(destination, section='settings', tab=key) }}" class="settings-link {{ 'chosen' if key == tab else '' }}" {% if key == tab %}aria-current="page"{% endif %}>{{ icon(symbol) }}<span>{{ label }}</span></a>
+{% endfor %}
+</nav>
+<div class="settings-body">
+{% for key, symbol, label in tabs %}{% if key == tab %}<h1>{{ label }}</h1>{% endif %}{% endfor %}
+{% if tab == 'profile' %}
+<p class="muted">Управляйте своей учётной записью Intelenger AI.</p>
+<div class="settings-block"><h2>Профиль</h2>
+<div class="setting-row"><div class="setting-identity"><span class="avatar settings-avatar">{{ 'I' if preview else current_user.email[:1]|upper }}</span><div><strong>{{ 'Гостевой режим' if preview else current_user.email }}</strong><p>{{ 'Предпросмотр без аккаунта' if preview else 'Личная учётная запись' }}</p></div></div></div>
+<div class="setting-row"><div><strong>Электронная почта</strong><p>Используется для входа в аккаунт.</p></div><span class="setting-value">{{ 'Не указан' if preview else current_user.email }}</span></div>
+{% if not preview %}<div class="setting-row"><div><strong>Дата регистрации</strong><p>Дата создания аккаунта.</p></div><span>{{ current_user.created_at.strftime('%d.%m.%Y') }}</span></div>{% endif %}
+<div class="setting-row"><div><strong>Имя и аватар</strong><p>Редактирование профиля появится после расширения модели пользователя.</p></div><span class="setting-pending">В планах</span></div>
+</div>
+{% elif tab == 'preferences' %}
+<p class="muted">Настройте интерфейс под себя. Изменения сохраняются в этом браузере.</p>
+<div class="settings-block"><h2>Интерфейс</h2>
+<div class="setting-row"><div><strong>Цветовая тема</strong><p>Выберите оформление рабочего пространства.</p></div><select id="theme-choice" aria-label="Цветовая тема"><option value="system">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div>
+<div class="theme-samples" aria-hidden="true"><div class="theme-sample light-sample"><i></i><b></b><span>Светлая</span></div><div class="theme-sample dark-sample"><i></i><b></b><span>Тёмная</span></div></div>
+<div class="setting-row"><div><strong>Компактный Sidebar</strong><p>Оставить только иконки навигации.</p></div><label class="setting-switch"><input type="checkbox" id="compact-choice" aria-label="Компактный Sidebar"><span></span></label></div>
+<div class="setting-row"><div><strong>Уменьшить движение</strong><p>Отключить дополнительные анимации. Системные предпочтения также учитываются.</p></div><label class="setting-switch"><input type="checkbox" id="motion-choice" aria-label="Уменьшить движение"><span></span></label></div>
+<div class="setting-row"><div><strong>Язык интерфейса</strong><p>На данном этапе доступен русский.</p></div><span>Русский</span></div>
+<p class="settings-feedback" id="preferences-feedback" role="status"></p></div>
+{% elif tab == 'security' %}
+<p class="muted">Управляйте доступом к аккаунту.</p>
+<div class="settings-block"><h2>Пароль</h2>
+{% for category, message in get_flashed_messages(with_categories=true) %}<p class="form-error" role="alert">{{ message }}</p>{% endfor %}
+{% if preview %}<p class="muted">Войдите в аккаунт, чтобы изменить пароль.</p><a class="outline compact" href="{{ url_for('login') }}">Войти</a>
+{% else %}<form class="password-form" method="post" action="{{ url_for('change_password') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Текущий пароль<input type="password" name="current_password" required maxlength="128" autocomplete="current-password"></label><label>Новый пароль<input type="password" name="new_password" required minlength="12" maxlength="128" autocomplete="new-password"></label><label>Повторите новый пароль<input type="password" name="confirm_password" required minlength="12" maxlength="128" autocomplete="new-password"></label><p class="microcopy">После изменения пароля потребуется повторный вход в этом браузере. Другие сессии пока не отзываются.</p><button class="primary compact" type="submit">Изменить пароль</button></form>{% endif %}
+</div><div class="settings-block"><h2>Дополнительная защита</h2>{% for title, description in [('Двухфакторная авторизация','Дополнительная проверка при входе.'),('Активные сессии','Просмотр устройств и отзыв сессий.'),('Подтверждение почты','Проверка адреса электронной почты.')] %}<div class="setting-row"><div><strong>{{ title }}</strong><p>{{ description }}</p></div><span class="setting-pending">В планах</span></div>{% endfor %}</div>
+{% else %}
+<p class="muted">Параметры этого раздела появятся после подключения соответствующего модуля.</p>
+<div class="settings-block">
+{% set future = {'notifications':[('Уведомления о генерациях','Статус задач AI Studio'),('Уведомления команды','Приглашения и комментарии')], 'organization':[('Рабочее пространство','Название и участники'),('Роли и права','Управление доступом')], 'billing':[('Тариф','Управление подпиской'),('Баланс токенов','Расход ресурсов AI')], 'integrations':[('AI-провайдеры','Подключение моделей'),('Внешние сервисы','Интеграции с инструментами')]} %}
+{% for title, description in future[tab] %}<div class="setting-row"><div><strong>{{ title }}</strong><p>{{ description }}</p></div><span class="setting-pending">Не подключено</span></div>{% endfor %}
+</div>
+{% endif %}
+</div></div>

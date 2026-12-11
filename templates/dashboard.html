@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=block">
 <script src="{{ url_for('static', filename='js/workspace.js') }}" defer></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+<script src="{{ url_for('static', filename='js/settings.js') }}" defer></script>
 </head>
 <body class="workspace workspace-v2">
 {% set destination = 'dashboard' if preview else 'workspace' %}
@@ -49,6 +51,8 @@
 <section class="studio-canvas"><div class="canvas-bar"><strong>Результаты</strong><span class="muted">0 файлов</span></div><div class="canvas-empty"><span class="empty-icon">{{ icon('image_search') }}</span><h3>Здесь появятся варианты</h3><p>Подключите модель генерации, чтобы получить результат.</p></div></section>
 <aside class="studio-panel inspector"><h2>Инспектор</h2><div class="inspector-preview">{{ icon('image') }}</div><p class="muted">Выберите результат генерации.</p>{% for name, symbol in [('В редактор','edit'),('Создать вариант','auto_awesome'),('Изменить размер','crop'),('Сохранить в проект','folder_open'),('Экспортировать','download')] %}<button class="outline wide" disabled>{{ icon(symbol) }}{{ name }}</button>{% endfor %}</aside>
 </div></div>
+{% elif section == 'settings' %}
+{% include 'settings.html' %}
 {% else %}
 <div class="page section-page"><h1>{{ sections[section][0] }}</h1><p class="muted">{{ sections[section][1] }}</p><div class="section-title"><h2>Обзор</h2><span class="tag">В разработке</span></div><div class="empty-state large-empty"><span class="empty-icon">{{ icon(icons[section]) }}</span><div><h3>{{ sections[section][0] }}</h3><p>Интерфейс раздела подготовлен. Серверные операции пока не подключены.</p></div><a class="outline compact" href="{{ url_for(destination, section='home') }}">На главную</a></div></div>
 {% endif %}
