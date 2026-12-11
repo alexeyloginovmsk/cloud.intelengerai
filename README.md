@@ -1,13 +1,14 @@
 # Intelenger AI
 
-Первый этап: публичный UI-предпросмотр без аккаунтов и пользовательских данных.
+Local development: Docker Desktop runs PostgreSQL; Flask runs in a local virtual environment.
 
-```sh
-python -m pip install -r requirements.txt
-python main.py
-python -m unittest discover -s tests
-```
+1. Copy .env.example to .env if it does not exist. Set POSTGRES_PASSWORD and SECRET_KEY to independently generated random values (python -c "import secrets; print(secrets.token_hex(32))").
+2. Run docker compose up -d and check docker compose ps.
+3. Install dependencies: python -m pip install -r requirements.txt.
+4. Initialize migrations once: python -m flask --app main db init (only if migrations/ does not exist), then python -m flask --app main db migrate -m "Create users table" and python -m flask --app main db upgrade. Review and commit migrations.
+5. Run python -m unittest discover -s tests -v.
+6. Run python -m flask --app main run --port 0 --debug.
 
-Открыть http://127.0.0.1:3000/ или /preview.
-Маршруты регистрируются в endpoints/ обычными функциями без Blueprints.
-Авторизация, QR, AI, хранение данных и публикации не реализованы; интерфейс не имитирует успешные серверные операции. Не подключать личные данные до реализации контроля доступа.
+PostgreSQL is bound only to 127.0.0.1:5434. Without DATABASE_URL or POSTGRES_PASSWORD the app uses an ephemeral SQLite database for preview. Model tests use isolated SQLite. Do not deploy the preview as an authenticated service.
+
+API routes remain in endpoints/. No Blueprints. Account login, registration, QR, AI generation, storage and publishing are not connected yet.
