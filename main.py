@@ -1,15 +1,12 @@
 import config
-from flask import Flask, render_template, json, jsonify, url_for
+from flask import Flask
+from endpoints.account import register_account_routes
+from endpoints.dashboard import register_dashboard_routes
 
 app = Flask(__name__)
-
-
-
-
-
-
-
-
+app.config.from_object(config)
+register_account_routes(app)
+register_dashboard_routes(app)
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=3000)
+    app.run(host="127.0.0.1", port=3000)
