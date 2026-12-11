@@ -1,5 +1,6 @@
 document.querySelectorAll("[data-tab]").forEach(button => {
   button.addEventListener("click", () => {
+    button.closest(".segments").dataset.active = button.dataset.tab;
     document.querySelectorAll("[data-tab]").forEach(tab => {
       const active = tab === button;
       tab.classList.toggle("selected", active);
