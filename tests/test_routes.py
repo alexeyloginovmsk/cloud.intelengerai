@@ -15,6 +15,17 @@ class RoutesTest(unittest.TestCase):
             with self.subTest(section=section):
                 self.assertEqual(self.client.get("/preview/" + section).status_code, 200)
 
+    def test_workspace_shell(self):
+        page = self.client.get("/preview").get_data(as_text=True)
+        for marker in ("workspace-v2", "command-dialog", "sidebar-toggle", "idea-form"):
+            self.assertIn(marker, page)
+        self.assertNotIn('name="csrf_token"', page)
+
+    def test_studio_shell(self):
+        page = self.client.get("/preview/studio").get_data(as_text=True)
+        for marker in ("studio-prompt", "studio-format", "inspector", "Результаты"):
+            self.assertIn(marker, page)
+
     def test_unknown_section(self):
         self.assertEqual(self.client.get("/preview/unknown").status_code, 404)
 
